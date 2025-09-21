@@ -1,0 +1,211 @@
+/* -------------------------------------------------------
+   Sanchit Gurukul — consolidated theme CSS (full-bleed)
+   ------------------------------------------------------- */
+
+/* Reset / box sizing */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+
+/* Theme metadata variables */
+:root{
+  --primary: #0f4c5c;
+  --accent: #f2994a;
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #64748b;
+  --panel-bg: #fafafa;
+  --border: #f1f5f9;
+  --card-bg: #ffffff;
+  --radius: 10px;
+  --shadow-lg: 0 6px 18px rgba(15,23,42,0.06);
+  --shadow-sm: 0 2px 8px rgba(15,23,42,0.03);
+  --gutter: 1.5rem;
+  --max-width-content: 1200px; /* readable column width */
+  --sidebar-w-large: 300px;
+  --sidebar-inner-w: 200px;
+}
+
+/* Base typography */
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ---------- Full-bleed site header (edge-to-edge) ---------- */
+.site-header,
+.sticky-header {
+  width: 100%;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(12,20,30,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  z-index: 100;
+}
+
+/* Inner header container to constrain content width and center it */
+.header-inner,
+.header-container {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 12px 1rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 1rem;
+}
+
+/* Branding & header elements */
+.brand-group { display:flex; align-items:center; gap:12px; }
+.brand-link img, .custom-logo { max-height:56px; width:auto; display:block; }
+.site-title { font-weight:700; font-size:1.05rem; color:#fff; }
+.site-meta .site-tagline { font-size:0.85rem; color: rgba(255,255,255,0.9); }
+
+/* Header center (search) */
+.header-center { flex:1; display:flex; justify-content:center; align-items:center; }
+.search-wrap { width:100%; max-width:540px; }
+.search-input{ width:100%; padding:8px 10px; border-radius:8px; border:1px solid #e6eef8; }
+
+/* Primary nav */
+.primary-nav .menu-list{ display:flex; gap:10px; list-style:none; margin:0; padding:0; align-items:center; }
+.primary-nav .menu-list li a{ padding:8px 12px; border-radius:8px; color:#fff; text-decoration:none; background:transparent; }
+
+/* Mobile menu toggles */
+.menu-toggle{ display:none; background:transparent; border:0; font-size:1.25rem; color:#fff; }
+@media (max-width:840px){
+  .primary-nav .menu-list{ display:none; }
+  .menu-toggle{ display:inline-block; }
+  .mobile-menu[aria-hidden="false"]{ display:block; }
+}
+
+/* ---------- Page background & content wrapper (full-bleed background) ---------- */
+/* .site-wrap spans full width; .content-wrap constrains the readable area */
+.site-wrap {
+  width: 100%;
+  background: transparent; /* page background—set a color/image here if desired */
+}
+
+.content-wrap {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+/* ---------- Main layout grid (full-bleed grid but content sits inside .content-wrap) ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w-large) minmax(1000px, 1fr) var(--sidebar-w-large);
+  gap: var(--gutter);
+  align-items: start;
+  width: 100%;
+}
+
+/* Sidebars (inner constrained width so they look compact) */
+.left, .right{
+  width: 100%;
+  background: var(--panel-bg);
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  max-width: var(--sidebar-inner-w);
+  margin-inline: auto; /* centers the inner box inside the grid column */
+}
+
+/* Make sidebars sticky only on large viewports */
+@media (min-width:1300px){
+  .left, .right{
+    position: sticky;
+    top: 90px;
+    max-height: calc(100vh - 110px);
+    overflow: auto;
+  }
+}
+
+/* Main content card */
+.main {
+  background: var(--card-bg);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  min-width: 0;
+}
+
+/* Typography */
+.article-title{ font-size: clamp(1.6rem, 2.2vw, 2.4rem); margin: 0 0 .6rem; line-height:1.12; }
+.meta{ font-size: clamp(.88rem, .9vw, 1rem); color:var(--muted); margin-bottom:1rem; }
+.content{ font-size: clamp(1rem, 1.05vw, 1.125rem); color: #0f172a; line-height:1.65; }
+.content img{ max-width:100%; height:auto; border-radius:6px; margin:1rem 0; }
+
+/* Widgets and lists */
+.widget-item{ background: var(--panel-bg); padding:.85rem; border-radius:8px; border:1px solid var(--border); box-shadow:var(--shadow-sm); margin-bottom:1rem; }
+.category-tree ul{ list-style:none; margin:0; padding-left:.6rem; }
+.post-list{ padding-left:0; margin:0; list-style:none; }
+.post-list li{ display:flex; align-items:center; gap:.6rem; margin-bottom:.65rem; }
+.post-list img{ width:48px; height:48px; object-fit:cover; border-radius:8px; flex:0 0 48px; }
+
+/* Separator */
+.separator{ height:1px; background: linear-gradient(90deg, transparent, #e2e8f0, transparent); margin:.9rem 0; border-radius:2px; }
+
+/* ---------- Responsive behavior and safer fallbacks ---------- */
+/* Medium screens: reduce minimum center width so it fits */
+@media (max-width:1500px){
+  .layout{ grid-template-columns: 200px minmax(700px, 1fr) 200px; }
+  :root{ --sidebar-inner-w: 150px; }
+}
+
+/* Tablets / smaller desktops */
+@media (max-width:1100px){
+  .layout{ grid-template-columns: 140px minmax(0, 1fr) 140px; }
+  :root{ --sidebar-inner-w: 120px; }
+  .left, .right{ position: static; max-height: none; overflow: visible; margin-inline:0; max-width:100%; }
+  .header-inner, .content-wrap{ padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* Mobile: single column */
+@media (max-width:800px){
+  .layout{ grid-template-columns: 1fr; gap: 1rem; }
+  .left, .right{ order: 2; width: auto; max-width:100%; margin-inline:0; }
+  .main{ order: 1; }
+  .post-list img{ width:40px; height:40px; flex:0 0 40px; }
+  .article-title{ font-size:1.4rem; }
+  .header-inner{ flex-wrap:wrap; align-items:flex-start; gap:.5rem; }
+}
+
+/* Footer: full-bleed but content constrained */
+.site-footer{
+  width:100%;
+  background:#111;
+  color:#ccc;
+  padding:2rem 0;
+}
+.site-footer .footer-inner{
+  max-width: var(--max-width-content);
+  margin:0 auto;
+  padding: 0 1rem;
+  text-align:center;
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; animation:none !important; }
+}
+/* Narrow the sidebars only on single posts so center grows AND align grid to center */
+body.single .layout {
+  grid-template-columns: 200px minmax(1100px, 1fr) 240px;
+  max-width: 1800px;   /* total width of sidebars + main */
+  margin: 0 auto;      /* centers the entire grid in the page */
+}
+body.single .left,
+body.single .right {
+  max-width: 300px;
+  margin-inline: 0;
+}

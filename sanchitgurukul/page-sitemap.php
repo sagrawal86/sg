@@ -1,0 +1,1 @@
+<?php /* Template Name: HTML Sitemap */ get_header(); ?><h1><?php the_title(); ?></h1><ul><?php wp_list_pages(array('title_li'=>'')); ?></ul><?php get_footer(); ?>
